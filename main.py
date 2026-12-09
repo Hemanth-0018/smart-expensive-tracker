@@ -1,17 +1,89 @@
-from models.transaction import Transaction
 from services.expense_manager import ExpenseManager
+
 manager = ExpenseManager()
 
-t1 = Transaction(101, 20000, "Salary", "Income", "07-12-2026")
-t2 = Transaction(102, 500, "Food", "Expense", "07-12-2026")
-t3 = Transaction(103, 5000, "Freelancing", "Income", "07-12-2026")
-t4 = Transaction(104, 1000, "Shopping", "Expense", "07-12-2026")
 
-manager.add_transaction(t1)
-manager.add_transaction(t2)
-manager.add_transaction(t3)
-manager.add_transaction(t4)
+def get_amount():
+    while True:
+        try:
+            amount = float(input("Enter amount: "))
 
-print("Total Income:", manager.calculate_income())
-print("Total Expense:", manager.calculate_expense())
-print("Current Balance:", manager.calculate_balance())
+            if amount <= 0:
+                print("Amount must be greater than zero!")
+                continue
+
+            return amount
+
+        except ValueError:
+            print("Please enter a valid number!")
+
+
+def add_income():
+
+    amount = get_amount()
+
+    category = input("Enter category: ").strip()
+    description = input("Enter description: ").strip()
+
+    if not category or not description:
+        print("Category and description cannot be empty!")
+        return
+
+    manager.add_transaction(
+        amount, category, description, "Income"
+    )
+
+
+def add_expense():
+
+    amount = get_amount()
+
+    category = input("Enter category: ").strip()
+    description = input("Enter description: ").strip()
+
+    if not category or not description:
+        print("Category and description cannot be empty!")
+        return
+
+    manager.add_transaction(
+        amount, category, description, "Expense"
+    )
+
+
+def main():
+
+    while True:
+
+        print("\n==== SMART EXPENSE TRACKER ====")
+        print("1. Add Income")
+        print("2. Add Expense")
+        print("3. View Transactions")
+        print("4. View Balance")
+        print("5. Exit")
+
+        choice = input("Enter your choice: ")
+
+        if choice == "1":
+            add_income()
+
+        elif choice == "2":
+            add_expense()
+
+        elif choice == "3":
+            manager.view_transaction()
+
+        elif choice == "4":
+            print("Total Income:", manager.calculate_income())
+            print("Total Expenses:", manager.calculate_expense())
+            print("Remaining Balance:", manager.calculate_balance())
+
+        elif choice == "5":
+            print("Thank you for using Smart Expense Tracker!")
+            break
+
+        else:
+            print("Invalid choice! Please try again.")
+
+
+if __name__ == "__main__":
+    main()
