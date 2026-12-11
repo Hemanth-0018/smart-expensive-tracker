@@ -1,0 +1,18 @@
+[
+    {
+        "transaction_id": 1,
+        "amount": 30000.0,
+        "category": "Salary",
+        "description": "December salary",
+        "transaction_type": "Income",
+        "date": "2026-12-11"
+    },
+    {
+        "transaction_id": 2,
+        "amount": 500.0,
+        "category": "Food",
+        "description": "Lunch",
+        "transaction_type": "Expense",
+        "date": "2026-12-11"
+    }
+]

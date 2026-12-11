@@ -1,7 +1,7 @@
 from services.expense_manager import ExpenseManager
 
 manager = ExpenseManager()
-
+manager.load_transaction()
 
 def get_amount():
     while True:
@@ -59,7 +59,10 @@ def main():
         print("2. Add Expense")
         print("3. View Transactions")
         print("4. View Balance")
-        print("5. Exit")
+        print("5. Delete Transaction")
+        print("6> Search by category")
+        print("7 Sort Transcations")
+        print("8. Exit")
 
         choice = input("Enter your choice: ")
 
@@ -78,6 +81,19 @@ def main():
             print("Remaining Balance:", manager.calculate_balance())
 
         elif choice == "5":
+            try:
+                transaction_id=int(input("Enter transaction ID: "))
+                manager.delete_transaction(transaction_id)
+            except ValueError:
+                print("Enter a valid transaction ID!")
+        
+        elif choice == "6":
+            category = input("Enter category: ").strip()
+            manager.search_by_category(category)
+        
+        elif choice == "7":
+            manager.sort_by_amount()
+        elif choice =="8":
             print("Thank you for using Smart Expense Tracker!")
             break
 

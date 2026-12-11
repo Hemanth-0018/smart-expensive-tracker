@@ -1,3 +1,5 @@
+import json
+import os
 from datetime import datetime
 from models.transaction import Transaction
 class ExpenseManager:
@@ -30,7 +32,7 @@ class ExpenseManager:
         )
 
         self.transactions.append(transaction)
-
+        self.save_transactions()
         print("Transaction added successfully!")
 
     # View all transactions
@@ -73,6 +75,7 @@ class ExpenseManager:
 
             if transaction.transaction_id == transaction_id:
                 del self.transactions[index]
+                self.save_transactions()
                 print("Transaction deleted successfully!")
                 return
 
@@ -105,3 +108,32 @@ class ExpenseManager:
 
         for transaction in sorted_transactions:
             transaction.display()
+    def save_transactions(self):
+        data=[
+            transaction.to_dict()
+            for transaction in self.transactions
+        ]
+        with open("data/transactions.json","w")as file:
+            json.dump(data,file,indent=4)
+        print("Transaction saved successfully")
+    def load_transaction(self):
+        try:
+            with open("data/transactions.json","r") as file:
+                data=json.load(file)
+            self.transactions=[]
+            for item in data:
+                transaction=Transaction(
+                    item["transaction_id"],
+                    item["amount"],
+                    item["category"],
+                    item["description"],
+                    item["transaction_type"],
+                    item["date"]
+                )
+                self.transactions.append(transaction)
+            print("Transaction loaded successfully!")
+        except FileNotFoundError:
+            print("No existing transaction file found!")
+        except json.JSONDecodeError:
+            print("Transaction file contains invalid JSON!")
+    
